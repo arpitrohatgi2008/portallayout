@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>VHC Enrolment Portal – UI Layout Showcase</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@700;800;900&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:#0A0A0F;color:#fff;min-height:100vh;}
+.topbar{background:rgba(255,255,255,.04);border-bottom:1px solid rgba(255,255,255,.08);padding:0 40px;height:60px;display:flex;align-items:center;justify-content:space-between;backdrop-filter:blur(12px);position:sticky;top:0;z-index:100;}
+.brand{display:flex;align-items:center;gap:10px;}
+.brand-logo{background:linear-gradient(135deg,#FF6B35,#FF9F6B);color:#fff;font-family:'Outfit',sans-serif;font-weight:900;padding:6px 12px;border-radius:9px;font-size:14px;}
+.brand-name{font-size:13px;font-weight:700;color:#fff;}
+.brand-tag{font-size:10px;color:rgba(255,255,255,.4);}
+.corp-chip{display:flex;align-items:center;gap:7px;border:1px solid rgba(255,255,255,.12);padding:5px 12px;border-radius:20px;font-size:12px;font-weight:700;color:rgba(255,255,255,.8);}
+.corp-dot{width:20px;height:20px;border-radius:5px;background:linear-gradient(135deg,#A855F7,#7C3AED);display:flex;align-items:center;justify-content:center;color:#fff;font-size:9px;font-weight:900;}
+.hero{max-width:900px;margin:0 auto;padding:70px 40px 50px;text-align:center;}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,107,53,.15);border:1px solid rgba(255,107,53,.3);padding:4px 14px;border-radius:20px;font-size:11px;font-weight:700;color:#FF9F6B;margin-bottom:18px;}
+.hero h1{font-family:'Outfit',sans-serif;font-size:44px;font-weight:900;line-height:1.1;margin-bottom:14px;background:linear-gradient(135deg,#fff,rgba(255,255,255,.7));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.hero p{font-size:14px;color:rgba(255,255,255,.5);line-height:1.7;max-width:600px;margin:0 auto;}
+.grid{max-width:1160px;margin:0 auto;padding:0 30px 80px;display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.card{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:16px;overflow:hidden;transition:transform .2s,border-color .2s;}
+.card:hover{transform:translateY(-3px);border-color:rgba(255,107,53,.4);}
+.preview{height:220px;overflow:hidden;border-bottom:1px solid rgba(255,255,255,.06);position:relative;background:#FAF9F7;}
+.preview iframe{width:160%;height:160%;transform:scale(0.625);transform-origin:top left;border:none;pointer-events:none;}
+.preview-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,transparent 60%,rgba(255,255,255,.95) 100%);}
+.card-body{padding:18px 20px 20px;}
+.card-num{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:rgba(255,107,53,.8);margin-bottom:5px;}
+.card-name{font-family:'Outfit',sans-serif;font-size:20px;font-weight:900;color:#fff;margin-bottom:2px;}
+.card-pattern{font-size:11px;color:rgba(255,255,255,.4);margin-bottom:10px;}
+.card-desc{font-size:12px;color:rgba(255,255,255,.55);line-height:1.6;margin-bottom:14px;}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:16px;}
+.tag{padding:3px 9px;border-radius:6px;font-size:10px;font-weight:600;background:rgba(255,255,255,.06);color:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.08);}
+.tag.hot{background:rgba(255,107,53,.12);color:#FF9F6B;border-color:rgba(255,107,53,.25);}
+.open-btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:10px;border-radius:10px;font-size:13px;font-weight:700;text-decoration:none;transition:all .2s;}
+.card:nth-child(1) .open-btn{background:linear-gradient(135deg,#FF6B35,#FF9F6B);color:#fff;}
+.card:nth-child(2) .open-btn{background:linear-gradient(135deg,#0EA5E9,#38BDF8);color:#fff;}
+.card:nth-child(3) .open-btn{background:linear-gradient(135deg,#8B5CF6,#A78BFA);color:#fff;}
+.card:nth-child(4) .open-btn{background:linear-gradient(135deg,#059669,#34D399);color:#fff;}
+.open-btn:hover{opacity:.9;transform:scale(1.02);}
+.feat-section{max-width:1160px;margin:0 auto;padding:0 30px 60px;}
+.feat-title{font-family:'Outfit',sans-serif;font-size:14px;font-weight:900;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.12em;text-align:center;margin-bottom:24px;}
+table{width:100%;border-collapse:collapse;background:rgba(255,255,255,.02);border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.07);}
+th{background:rgba(255,255,255,.04);padding:11px 14px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:rgba(255,255,255,.4);text-align:left;}
+th:not(:first-child){text-align:center;}
+td{padding:10px 14px;border-top:1px solid rgba(255,255,255,.05);font-size:12px;color:rgba(255,255,255,.6);}
+td:not(:first-child){text-align:center;}
+td:first-child{color:#fff;font-weight:600;}
+.yes{color:#34D399;font-size:14px;}
+.no{color:rgba(255,255,255,.2);font-size:14px;}
+tr:hover td{background:rgba(255,255,255,.02);}
+.footer{text-align:center;padding:30px;font-size:11px;color:rgba(255,255,255,.25);border-top:1px solid rgba(255,255,255,.05);}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="brand-logo">VHC</div><div><div class="brand-name">Enrolment Portal</div><div class="brand-tag">Group Mediclaim Pre-Enrolment</div></div></div>
+  <div class="corp-chip"><div class="corp-dot">A</div>Accenture Solutions Pvt. Ltd.</div>
+</header>
+<div class="hero">
+  <div class="hero-badge">🎨 UI Layout Showcase · 4 Concepts</div>
+  <h1>Pre-Enrolment Portal<br>Design Concepts</h1>
+  <p>Four distinct layout philosophies for the corporate insurance pre-enrolment experience. Each is fully interactive with floater/non-floater SI, flex benefits, multi-policy management, and disclaimers built in.</p>
+</div>
+<div class="grid">
+  <!-- ATLAS -->
+  <div class="card">
+    <div class="preview"><iframe src="layout-A-sidebar.html" scrolling="no"></iframe><div class="preview-overlay"></div></div>
+    <div class="card-body">
+      <div class="card-num">Layout A</div>
+      <div class="card-name">🧭 Atlas</div>
+      <div class="card-pattern">Sidebar Navigation</div>
+      <div class="card-desc">A persistent left-rail guides users through the enrolment journey. Live premium widget always in view. Best for power users who want constant context.</div>
+      <div class="tags"><span class="tag hot">Left Sidebar</span><span class="tag">Live Premium</span><span class="tag">Fixed Layout</span><span class="tag">Per-Policy SI</span></div>
+      <a class="open-btn" href="layout-A-sidebar.html" target="_blank">Open Atlas →</a>
+    </div>
+  </div>
+  <!-- PANORAMA -->
+  <div class="card">
+    <div class="preview"><iframe src="layout-B-scroll.html" scrolling="no"></iframe><div class="preview-overlay"></div></div>
+    <div class="card-body">
+      <div class="card-num">Layout B</div>
+      <div class="card-name">🌅 Panorama</div>
+      <div class="card-pattern">Single-Page Scroll</div>
+      <div class="card-desc">Everything on one long page. A table-of-contents panel lets users jump sections instantly. Premium updates as you scroll. Zero page transitions.</div>
+      <div class="tags"><span class="tag hot">All Sections Visible</span><span class="tag">TOC Panel</span><span class="tag">Scroll Nav</span><span class="tag">Per-Policy SI</span></div>
+      <a class="open-btn" href="layout-B-scroll.html" target="_blank">Open Panorama →</a>
+    </div>
+  </div>
+  <!-- PATHFINDER -->
+  <div class="card">
+    <div class="preview"><iframe src="layout-C-wizard.html" scrolling="no"></iframe><div class="preview-overlay"></div></div>
+    <div class="card-body">
+      <div class="card-num">Layout C</div>
+      <div class="card-name">🗺️ Pathfinder</div>
+      <div class="card-pattern">Step Wizard · Member-First Flow</div>
+      <div class="card-desc">Unique member-first approach: add all family members up front, then assign them to policies. Ineligible members are automatically greyed out per policy rules.</div>
+      <div class="tags"><span class="tag hot">Member-First</span><span class="tag hot">Ineligibility Logic</span><span class="tag">5-Step Wizard</span><span class="tag">Per-Policy SI</span></div>
+      <a class="open-btn" href="layout-C-wizard.html" target="_blank">Open Pathfinder →</a>
+    </div>
+  </div>
+  <!-- CASCADE -->
+  <div class="card">
+    <div class="preview"><iframe src="layout-D-accordion.html" scrolling="no"></iframe><div class="preview-overlay"></div></div>
+    <div class="card-body">
+      <div class="card-num">Layout D</div>
+      <div class="card-name">🎋 Cascade</div>
+      <div class="card-pattern">Accordion with Editable Headers</div>
+      <div class="card-desc">Sections collapse into a summary line after completion. Re-expand any section to edit. Non-linear flow — ideal for review-heavy workflows and revisits.</div>
+      <div class="tags"><span class="tag hot">Collapse on Complete</span><span class="tag">Edit Anytime</span><span class="tag">Non-linear</span><span class="tag">Per-Policy SI</span></div>
+      <a class="open-btn" href="layout-D-accordion.html" target="_blank">Open Cascade →</a>
+    </div>
+  </div>
+</div>
+<div class="feat-section">
+  <div class="feat-title">Feature Comparison</div>
+  <table>
+    <thead><tr><th>Feature</th><th>🧭 Atlas</th><th>🌅 Panorama</th><th>🗺️ Pathfinder</th><th>🎋 Cascade</th></tr></thead>
+    <tbody>
+      <tr><td>Per-Policy Floater / Non-Floater SI</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+      <tr><td>Individual SI per member (Non-Floater)</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+      <tr><td>Integrated Flex (Maternity, Room Rent, Day Care)</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+      <tr><td>Standalone Flex Policies (OPD, Sibling, Dental)</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+      <tr><td>Multi-Policy Member Management</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+      <tr><td>Member-First Flow (add all members first)</td><td class="no">—</td><td class="no">—</td><td class="yes">✓</td><td class="no">—</td></tr>
+      <tr><td>Ineligible Member Greyed Out (per policy)</td><td class="no">—</td><td class="no">—</td><td class="yes">✓</td><td class="no">—</td></tr>
+      <tr><td>Section-by-Section Progress (Save &amp; Continue)</td><td class="no">—</td><td class="no">—</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+      <tr><td>Edit Completed Sections</td><td class="yes">✓</td><td class="yes">✓</td><td class="no">—</td><td class="yes">✓</td></tr>
+      <tr><td>Mandatory Disclaimers at Each Step</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+      <tr><td>Live Premium Sidebar Panel</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+    </tbody>
+  </table>
+</div>
+<div class="footer">VHC Pre-Enrolment Portal · UI Design Concepts · Accenture Solutions Pvt. Ltd. · 2026</div>
+</body>
+</html>

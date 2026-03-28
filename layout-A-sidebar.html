@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Pre-Enrolment – v2: Sidebar</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@700;800;900&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--pr:#FF6B35;--prl:#FFF4F0;--prd:#D4531F;--teal:#0EA5E9;--pur:#8B5CF6;--grn:#059669;--gnl:#F0FDF4;--am:#F59E0B;--aml:#FFFBEB;
+  --tx:#1C1917;--mu:#78716C;--bd:#E7E5E4;--bg:#FAF9F7;--wh:#fff;--r:12px;--sh:0 2px 8px rgba(0,0,0,.06),0 8px 24px rgba(0,0,0,.05);}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--tx);height:100vh;overflow:hidden;display:flex;flex-direction:column;}
+.topbar{background:var(--wh);padding:0 24px;height:60px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--bd);flex-shrink:0;}
+.brand{display:flex;align-items:center;gap:10px;}
+.brand-logo{background:linear-gradient(135deg,var(--pr),#FF9F6B);color:#fff;font-family:'Outfit',sans-serif;font-weight:900;padding:6px 11px;border-radius:9px;font-size:13px;}
+.brand-name{font-size:13px;font-weight:700;}.brand-tag{font-size:10px;color:var(--mu);}
+.corp-chip{display:flex;align-items:center;gap:6px;border:1px solid var(--bd);padding:4px 10px;border-radius:20px;font-size:12px;font-weight:700;}
+.corp-dot{width:20px;height:20px;border-radius:4px;background:linear-gradient(135deg,#A855F7,#7C3AED);display:flex;align-items:center;justify-content:center;color:#fff;font-size:9px;font-weight:900;}
+.help-btn{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:var(--pr);padding:5px 12px;border:1.5px solid var(--pr);border-radius:20px;cursor:pointer;background:var(--prl);text-decoration:none;}
+.topbar-right{display:flex;align-items:center;gap:10px;}
+.logout-btn{font-size:12px;color:var(--mu);padding:5px 12px;border:1px solid var(--bd);border-radius:20px;cursor:pointer;}
+.last-login{font-size:11px;color:var(--mu);}
+.hero{background:linear-gradient(135deg,var(--pr),#FF9F6B,#FFD166);padding:14px 24px;display:flex;align-items:center;gap:24px;flex-shrink:0;}
+.hero-name{font-family:'Outfit',sans-serif;font-size:18px;font-weight:900;color:#fff;}
+.hero-sub{font-size:11px;color:rgba(255,255,255,.8);margin-top:2px;}
+.hero-meta{display:flex;gap:24px;margin-left:auto;align-items:center;}
+.hmeta-lbl{font-size:9px;color:rgba(255,255,255,.7);text-transform:uppercase;letter-spacing:.05em;}
+.hmeta-val{font-size:12px;font-weight:700;color:#fff;}
+.win-badge{background:rgba(255,255,255,.2);padding:5px 12px;border-radius:16px;font-size:11px;color:#fff;font-weight:600;border:1px solid rgba(255,255,255,.3);}
+.app-body{display:flex;flex:1;overflow:hidden;}
+/* SIDEBAR */
+.sidebar{width:240px;background:var(--wh);border-right:1px solid var(--bd);display:flex;flex-direction:column;overflow-y:auto;flex-shrink:0;}
+.sb-section{padding:14px 10px 0;}
+.sb-lbl{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--mu);margin-bottom:6px;padding:0 6px;}
+.sb-item{display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:8px;cursor:pointer;margin-bottom:2px;transition:all .15s;}
+.sb-item:hover{background:var(--bg);}
+.sb-item.active{background:var(--prl);border:1px solid #FFC9A9;}
+.sb-icon{width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;}
+.si-done{background:var(--gnl);}.si-active{background:var(--prl);}.si-pd{background:#F5F5F5;}
+.sb-text .t{font-size:11px;font-weight:600;}.sb-text .s{font-size:10px;color:var(--mu);}
+.sb-item.active .sb-text .t{color:var(--pr);}
+.sb-chk{margin-left:auto;width:14px;height:14px;border-radius:50%;background:var(--grn);display:flex;align-items:center;justify-content:center;font-size:7px;color:#fff;}
+.prem-box{margin:10px;background:linear-gradient(135deg,var(--prl),var(--aml));border:1px solid #FFC9A9;border-radius:10px;padding:12px;}
+.pb-title{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--mu);margin-bottom:4px;}
+.pb-amount{font-family:'Outfit',sans-serif;font-size:20px;font-weight:900;color:var(--pr);}
+.pb-freq{font-size:9px;color:var(--mu);margin-bottom:8px;}
+.pb-row{display:flex;justify-content:space-between;font-size:10px;padding:2px 0;border-bottom:1px solid rgba(0,0,0,.05);}
+.pb-row:last-child{border:none;font-weight:700;color:var(--tx);}
+.pb-key{color:var(--mu);}
+.pb-btn{width:100%;margin-top:6px;padding:5px;border-radius:6px;background:#fff;border:1px solid #FFC9A9;color:var(--pr);font-size:10px;font-weight:600;cursor:pointer;}
+/* MAIN */
+.main-content{flex:1;overflow-y:auto;padding:18px 22px 80px;}
+/* SECTION LABEL */
+.sec-lbl{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:var(--mu);margin-bottom:10px;margin-top:18px;display:flex;align-items:center;gap:8px;}
+.sec-lbl::after{content:'';flex:1;height:1px;background:var(--bd);}
+.sec-lbl:first-child{margin-top:0;}
+/* DISCLAIMER */
+.disc{background:#FFF7ED;border:1px solid #FED7AA;border-radius:9px;padding:10px 12px;margin-bottom:12px;display:flex;gap:8px;font-size:11px;}
+.disc-i{flex-shrink:0;font-size:14px;}.disc-t{color:#9A3412;line-height:1.6;}
+.disc-t strong{display:block;font-size:11px;margin-bottom:1px;font-weight:700;}
+/* POLICY CARD */
+.pol-card{background:var(--wh);border-radius:var(--r);box-shadow:var(--sh);margin-bottom:14px;overflow:hidden;}
+.pol-hd{padding:12px 16px;background:linear-gradient(135deg,#EFF6FF,#F0FDF4);border-bottom:1px solid var(--bd);display:flex;align-items:center;gap:10px;}
+.pol-icon{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:16px;}
+.pol-name{font-family:'Outfit',sans-serif;font-size:14px;font-weight:800;}
+.pol-desc{font-size:10px;color:var(--mu);}
+.pol-bgs{display:flex;gap:6px;margin-left:auto;align-items:center;}
+.sbadge{background:linear-gradient(135deg,var(--grn),var(--teal));color:#fff;padding:2px 8px;border-radius:8px;font-size:9px;font-weight:700;}
+.obadge{background:var(--aml);color:#92400E;padding:2px 8px;border-radius:8px;font-size:9px;font-weight:700;border:1px solid #FDE68A;}
+.il{font-size:10px;color:var(--pr);cursor:pointer;}
+.pol-body{padding:14px 16px;}
+/* SI TOGGLE SECTION */
+.type-row{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
+.type-lbl{font-size:12px;font-weight:600;flex:1;}
+.tgp{display:flex;border:1.5px solid var(--bd);border-radius:6px;overflow:hidden;}
+.tgb{padding:4px 12px;font-size:11px;font-weight:600;cursor:pointer;background:var(--wh);color:var(--mu);border:none;transition:all .15s;}
+.tgb.on{background:var(--pr);color:#fff;}
+.type-hint{font-size:10px;color:var(--mu);}
+/* COMMON SI (floater) */
+.si-common{margin-bottom:12px;}
+.si-cards{display:flex;gap:6px;}
+.sic{flex:1;border:2px solid var(--bd);border-radius:9px;padding:9px 5px;text-align:center;cursor:pointer;transition:all .2s;position:relative;}
+.sic:hover{border-color:var(--pr);}.sic.sel{border-color:var(--pr);background:var(--prl);}
+.sic .amt{font-family:'Outfit',sans-serif;font-size:12px;font-weight:800;}.sic.sel .amt{color:var(--pr);}
+.sic .ph{font-size:9px;color:var(--mu);margin-top:1px;}
+.rec-b{position:absolute;top:-6px;left:50%;transform:translateX(-50%);background:var(--pr);color:#fff;font-size:7px;font-weight:700;padding:1px 4px;border-radius:4px;white-space:nowrap;}
+/* NON-FLOATER note */
+.nf-note{background:var(--prl);border:1px solid #FFC9A9;border-radius:7px;padding:7px 10px;font-size:10px;color:var(--prd);font-weight:600;margin-bottom:10px;display:flex;align-items:center;gap:6px;}
+/* MEMBERS */
+.mem-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:7px;}
+.mring{width:28px;height:28px;border-radius:50%;border:2px solid var(--pr);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;color:var(--pr);}
+.add-mbtn{padding:6px 12px;border-radius:14px;background:var(--pr);color:#fff;border:none;font-size:10px;font-weight:700;cursor:pointer;}
+/* MEMBER TILE */
+.mtile{display:grid;align-items:start;gap:6px;background:var(--bg);border-radius:9px;border:1.5px solid var(--bd);padding:9px 11px;margin-bottom:5px;}
+.mtile.self-t{background:linear-gradient(135deg,#FFF4F0,#FFF8F0);border-color:#FFC9A9;}
+.fl-t{grid-template-columns:110px 1fr 105px 80px 26px;}
+.nf-t{grid-template-columns:110px 1fr 105px 80px 90px 26px;}
+.mf-lbl{font-size:8px;color:var(--mu);text-transform:uppercase;letter-spacing:.06em;font-weight:700;margin-bottom:2px;}
+.mf-val{font-size:11px;font-weight:600;}
+.f-sel,.f-inp{width:100%;padding:4px 6px;border:1.5px solid var(--bd);border-radius:5px;font-size:10px;font-family:inherit;color:var(--tx);background:var(--wh);outline:none;}
+.f-sel:focus,.f-inp:focus{border-color:var(--pr);}
+.del-btn{width:24px;height:24px;border-radius:5px;background:#FFF1F2;border:1px solid #FECDD3;color:#E11D48;font-size:11px;cursor:pointer;display:flex;align-items:center;justify-content:center;margin-top:16px;}
+/* TOPUP */
+.topup-box{background:var(--aml);border:1.5px solid #FDE68A;border-radius:9px;padding:12px;margin-top:10px;}
+.tu-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;}
+.tu-nm{font-size:11px;font-weight:700;color:#92400E;}
+.tu-tag{font-size:8px;background:#FDE68A;color:#92400E;padding:1px 5px;border-radius:4px;font-weight:700;}
+/* ADDITIONAL POLICIES */
+.pol-choice{border:2px solid var(--bd);border-radius:9px;margin-bottom:8px;overflow:hidden;transition:border-color .2s;}
+.pol-choice.chosen{border-color:var(--pr);}
+.pc-hd{display:flex;align-items:center;gap:8px;padding:10px 12px;cursor:pointer;background:var(--wh);}
+.pc-hd:hover{background:#FAFAFA;}
+.pc-icon{font-size:18px;}
+.pc-name{font-size:12px;font-weight:700;}
+.pc-desc{font-size:10px;color:var(--mu);}
+.pc-price{font-size:11px;font-weight:700;color:var(--pr);margin-left:auto;margin-right:8px;white-space:nowrap;}
+.pc-check{width:18px;height:18px;border-radius:50%;border:2px solid var(--bd);display:flex;align-items:center;justify-content:center;font-size:9px;flex-shrink:0;}
+.pol-choice.chosen .pc-check{background:var(--pr);border-color:var(--pr);color:#fff;}
+.pc-body{padding:0 12px 12px;display:none;}
+.pol-choice.chosen .pc-body{display:block;}
+
+/* ╔════════ FLEX SECTION ════════╗ */
+.flex-section{margin-bottom:10px;}
+.flex-type-tabs{display:flex;border:1.5px solid var(--bd);border-radius:9px;overflow:hidden;margin-bottom:12px;}
+.ftt{flex:1;padding:8px;text-align:center;cursor:pointer;font-size:11px;font-weight:600;color:var(--mu);background:var(--wh);border:none;transition:all .15s;}
+.ftt.on{background:var(--pr);color:#fff;}
+.flex-panel{display:none;}
+.flex-panel.show{display:block;}
+/* Integrated Flex items */
+.iflex-item{background:var(--wh);border:1.5px solid var(--bd);border-radius:9px;padding:12px 14px;margin-bottom:8px;}
+.iflex-hd{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
+.iflex-icon{font-size:18px;}
+.iflex-name{font-size:12px;font-weight:700;}
+.iflex-base{font-size:10px;color:var(--mu);}
+.iflex-opts{display:flex;gap:6px;flex-wrap:wrap;}
+.iopt{padding:5px 10px;border:1.5px solid var(--bd);border-radius:7px;font-size:11px;font-weight:600;cursor:pointer;background:var(--wh);color:var(--mu);transition:all .15s;}
+.iopt:hover{border-color:var(--pr);}.iopt.sel{background:var(--pr);color:#fff;border-color:var(--pr);}
+.iopt.base-plan{border-style:dashed;color:var(--mu);}
+.iopt-price{display:block;font-size:9px;font-weight:400;margin-top:1px;}
+/* Standalone Flex Policies */
+.sflex-pol{border:2px solid var(--bd);border-radius:9px;margin-bottom:8px;overflow:hidden;transition:border-color .2s;}
+.sflex-pol.chosen{border-color:var(--pur);}
+.sflex-hd{display:flex;align-items:center;gap:8px;padding:10px 12px;cursor:pointer;background:var(--wh);}
+.sflex-hd:hover{background:#FAFAFA;}
+.sflex-icon{font-size:18px;}
+.sflex-name{font-size:12px;font-weight:700;}
+.sflex-desc{font-size:10px;color:var(--mu);}
+.sflex-price{font-size:11px;font-weight:700;color:var(--pur);margin-left:auto;margin-right:8px;white-space:nowrap;}
+.sflex-check{width:18px;height:18px;border-radius:50%;border:2px solid var(--bd);display:flex;align-items:center;justify-content:center;font-size:9px;flex-shrink:0;}
+.sflex-pol.chosen .sflex-check{background:var(--pur);border-color:var(--pur);color:#fff;}
+.sflex-body{padding:0 12px 12px;display:none;}
+.sflex-pol.chosen .sflex-body{display:block;}
+/* ╚══════════════════════════════╝ */
+
+/* BOTTOM NAV */
+.botnav{position:fixed;bottom:0;left:240px;right:0;height:58px;background:var(--wh);border-top:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between;padding:0 22px;z-index:50;}
+.bn-info{font-size:10px;color:var(--mu);}
+.bn-actions{display:flex;gap:7px;}
+.btn-ghost{padding:7px 14px;border-radius:7px;border:1.5px solid var(--bd);background:var(--wh);font-size:11px;font-weight:600;cursor:pointer;}
+.btn-draft{padding:7px 12px;border-radius:7px;border:1.5px solid var(--bd);background:var(--wh);font-size:11px;font-weight:500;cursor:pointer;color:var(--mu);}
+.btn-primary{padding:7px 18px;border-radius:7px;background:var(--pr);color:#fff;border:none;font-size:11px;font-weight:700;cursor:pointer;}
+
+/* SI per member label */
+.nf-si-lbl{font-size:9px;color:var(--mu);text-transform:uppercase;font-weight:700;margin-bottom:2px;}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="brand-logo">VHC</div><div><div class="brand-name">Enrolment Portal</div><div class="brand-tag">Group Mediclaim Pre-Enrolment</div></div></div>
+  <div class="corp-chip"><div class="corp-dot">A</div> Accenture Solutions Pvt. Ltd.</div>
+  <div class="topbar-right">
+    <div class="last-login">Last login: 27 Mar 2026</div>
+    <a class="help-btn" href="#">❓ Help &amp; Support</a>
+    <div class="logout-btn">Logout</div>
+  </div>
+</header>
+<div class="hero">
+  <div><div class="hero-name">Welcome, Priya! 👋</div><div class="hero-sub">Policy Year 2026–27 · ACN-28374</div></div>
+  <div class="hero-meta">
+    <div><div class="hmeta-lbl">Policy Start</div><div class="hmeta-val">01 Apr 2026</div></div>
+    <div><div class="hmeta-lbl">Policy End</div><div class="hmeta-val">31 Mar 2027</div></div>
+    <div class="win-badge">⏱ Closes in 6 days</div>
+  </div>
+</div>
+<div class="app-body">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sb-section">
+      <div class="sb-lbl">Journey Steps</div>
+      <div class="sb-item"><div class="sb-icon si-done">✅</div><div class="sb-text"><div class="t">Your Details</div><div class="s">Verified</div></div><div class="sb-chk">✓</div></div>
+      <div class="sb-item active"><div class="sb-icon si-active">🛡️</div><div class="sb-text"><div class="t">Policy Selection</div><div class="s">Base + more</div></div></div>
+      <div class="sb-item"><div class="sb-icon si-pd">⚡</div><div class="sb-text"><div class="t">Flex Benefits</div><div class="s">Optional</div></div></div>
+      <div class="sb-item"><div class="sb-icon si-pd">📋</div><div class="sb-text"><div class="t">Review & Submit</div><div class="s">Confirm</div></div></div>
+    </div>
+    <div class="prem-box">
+      <div class="pb-title">Live Premium</div>
+      <div class="pb-amount">₹23,700</div>
+      <div class="pb-freq">/ year · ₹1,975/month</div>
+      <div class="pb-row"><span class="pb-key">Base Policy</span><span style="color:var(--grn);font-weight:600;">₹0</span></div>
+      <div class="pb-row"><span class="pb-key">Top-Up ₹15L</span><span>₹5,100</span></div>
+      <div class="pb-row"><span class="pb-key">Parent-in-Law</span><span>₹18,600</span></div>
+      <div class="pb-row"><span class="pb-key">Total</span><span>₹23,700</span></div>
+      <button class="pb-btn">View Full Breakdown ↗</button>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+    <div class="disc"><div class="disc-i">⚠️</div><div class="disc-t"><strong>Enrolment Window</strong>Deadline: 31 Mar 2026. After submission, changes require HR approval.</div></div>
+
+    <!-- ═══ BASE POLICY ═══ -->
+    <div class="sec-lbl">Base Coverage</div>
+    <div class="pol-card">
+      <div class="pol-hd">
+        <div class="pol-icon" style="background:linear-gradient(135deg,var(--teal),var(--pur));">🛡️</div>
+        <div><div class="pol-name">Group Mediclaim – Base Policy</div><div class="pol-desc">Mandatory · Max 1+5 members</div></div>
+        <div class="pol-bgs"><span class="sbadge">✓ Employer Sponsored</span><span class="il">ℹ Know More</span></div>
+      </div>
+      <div class="pol-body">
+        <div class="disc" style="background:var(--gnl);border-color:#BBF7D0;"><div class="disc-i">ℹ️</div><div class="disc-t" style="color:#065F46;">Active critical illness pre-auth? SI cannot be increased from last year.</div></div>
+        <!-- FLOATER TOGGLE -->
+        <div class="type-row">
+          <div class="type-lbl">Policy Type</div>
+          <div class="tgp">
+            <button class="tgb on" onclick="setPolType('base','floater',this)">Floater</button>
+            <button class="tgb" onclick="setPolType('base','nonfloater',this)">Non-Floater</button>
+          </div>
+          <span class="type-hint" id="base-hint">SI shared across all members</span>
+        </div>
+        <!-- COMMON SI (floater only) -->
+        <div class="si-common" id="base-si-common">
+          <div class="mf-lbl" style="margin-bottom:6px;">Sum Insured</div>
+          <div class="si-cards" id="base-si">
+            <div class="sic"><div class="amt">₹3L</div><div class="ph">Sponsored</div></div>
+            <div class="sic sel"><div class="rec-b">Recommended</div><div class="amt">₹5L</div><div class="ph">Sponsored</div></div>
+            <div class="sic"><div class="amt">₹7.5L</div><div class="ph">+₹4,200/yr</div></div>
+            <div class="sic"><div class="amt">₹10L</div><div class="ph">+₹8,800/yr</div></div>
+          </div>
+        </div>
+        <div class="nf-note" id="base-nf-note" style="display:none;">🔢 Non-Floater: select individual Sum Insured for each member below</div>
+        <!-- MEMBERS -->
+        <div class="mem-hd">
+          <div style="display:flex;align-items:center;gap:6px;"><div class="mring">2/5</div><div style="margin-left:4px;"><div style="font-size:11px;font-weight:600;">Family Members</div><div style="font-size:9px;color:var(--mu);">Max 5 dependents</div></div></div>
+          <button class="add-mbtn" onclick="addMember('base-members','base')">＋ Add Member</button>
+        </div>
+        <div id="base-members">
+          <div class="mtile self-t fl-t">
+            <div><div class="mf-lbl">Relation</div><div class="mf-val">Self</div></div>
+            <div><div class="mf-lbl">Full Name</div><div class="mf-val">Priya Sharma</div></div>
+            <div><div class="mf-lbl">Date of Birth</div><div class="mf-val">12 Mar 1990</div></div>
+            <div><div class="mf-lbl">Gender</div><div class="mf-val">Female</div></div>
+            <div></div>
+          </div>
+          <div class="mtile fl-t">
+            <div><div class="mf-lbl">Relation</div><select class="f-sel"><option>Spouse</option><option>Child</option><option>Parent</option></select></div>
+            <div><div class="mf-lbl">Full Name</div><input class="f-inp" value="Rahul Sharma"/></div>
+            <div><div class="mf-lbl">Date of Birth</div><input class="f-inp" type="date" value="1988-07-22"/></div>
+            <div><div class="mf-lbl">Gender</div><select class="f-sel"><option>Male</option><option>Female</option></select></div>
+            <button class="del-btn" onclick="this.closest('.mtile').remove()">✕</button>
+          </div>
+        </div>
+        <!-- TOP-UP -->
+        <div class="topup-box">
+          <div class="tu-hd"><div class="tu-nm">⚡ Top-Up Policy <span class="tu-tag">Optional</span></div><div style="font-size:10px;color:#92400E;">Base members auto-included</div></div>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div style="flex:1;"><div class="mf-lbl" style="margin-bottom:3px;">Top-Up SI</div>
+              <select class="f-sel" style="max-width:190px;"><option>No Top-Up</option><option>₹10L – ₹3,200/yr</option><option selected>₹15L – ₹5,100/yr</option><option>₹25L – ₹8,400/yr</option></select>
+            </div>
+            <div style="background:#fff;padding:6px 10px;border-radius:8px;text-align:center;">
+              <div style="font-size:8px;color:var(--mu);">Total Coverage</div>
+              <div style="font-family:'Outfit',sans-serif;font-size:14px;font-weight:900;color:var(--pur);">₹20 Lakh</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ ADDITIONAL POLICIES ═══ -->
+    <div class="sec-lbl">Additional Policies</div>
+    <div class="disc"><div class="disc-i">📌</div><div class="disc-t"><strong>Policy Rules</strong>Each policy has independent dependents. Non-Floater: individual SI per member.</div></div>
+
+    <!-- PARENTAL -->
+    <div class="pol-choice" onclick="togglePol(this)">
+      <div class="pc-hd">
+        <div class="pc-icon">🏥</div>
+        <div><div class="pc-name">Parental Policy</div><div class="pc-desc">Cover parents · Floater or Non-Floater</div></div>
+        <span class="pc-price">From ₹12,000/yr</span>
+        <div class="pc-check"></div>
+      </div>
+      <div class="pc-body" onclick="event.stopPropagation()">
+        <div class="type-row" style="margin-top:8px;">
+          <div class="type-lbl" style="font-size:11px;">Policy Type</div>
+          <div class="tgp"><button class="tgb on" onclick="setPolType('par','floater',this)">Floater</button><button class="tgb" onclick="setPolType('par','nonfloater',this)">Non-Floater</button></div>
+          <span class="type-hint" id="par-hint">Shared SI</span>
+        </div>
+        <div class="si-common" id="par-si-common">
+          <div class="mf-lbl" style="margin-bottom:4px;">Sum Insured</div>
+          <div class="si-cards" id="par-si"><div class="sic"><div class="amt">₹3L</div><div class="ph">₹12,000/yr</div></div><div class="sic sel"><div class="amt">₹5L</div><div class="ph">₹18,500/yr</div></div><div class="sic"><div class="amt">₹7.5L</div><div class="ph">₹26,200/yr</div></div></div>
+        </div>
+        <div class="nf-note" id="par-nf-note" style="display:none;">🔢 Non-Floater: individual SI per member</div>
+        <div class="mem-hd" style="margin-top:10px;">
+          <div style="font-size:11px;font-weight:600;">Parents</div>
+          <button class="add-mbtn" onclick="addMember('par-members','par')">＋ Add Parent</button>
+        </div>
+        <div id="par-members">
+          <div class="mtile fl-t" style="grid-template-columns:110px 1fr 105px 80px 26px;">
+            <div><div class="mf-lbl">Relation</div><select class="f-sel"><option>Mother</option><option>Father</option></select></div>
+            <div><div class="mf-lbl">Name</div><input class="f-inp" value="Sunita Sharma"/></div>
+            <div><div class="mf-lbl">DOB</div><input class="f-inp" type="date" value="1960-05-10"/></div>
+            <div><div class="mf-lbl">Gender</div><select class="f-sel"><option>Female</option><option>Male</option></select></div>
+            <button class="del-btn" onclick="this.closest('.mtile').remove()">✕</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PARENT-IN-LAW -->
+    <div class="pol-choice chosen" onclick="togglePol(this)">
+      <div class="pc-hd">
+        <div class="pc-icon">👫</div>
+        <div><div class="pc-name">Parent-in-Law Policy</div><div class="pc-desc">Dedicated insurance for in-laws</div></div>
+        <span class="pc-price">₹18,600/yr</span>
+        <div class="pc-check">✓</div>
+      </div>
+      <div class="pc-body" onclick="event.stopPropagation()">
+        <div class="type-row" style="margin-top:8px;">
+          <div class="type-lbl" style="font-size:11px;">Policy Type</div>
+          <div class="tgp"><button class="tgb on" onclick="setPolType('pil','floater',this)">Floater</button><button class="tgb" onclick="setPolType('pil','nonfloater',this)">Non-Floater</button></div>
+          <span class="type-hint" id="pil-hint">Shared SI</span>
+        </div>
+        <div class="si-common" id="pil-si-common">
+          <div class="mf-lbl" style="margin-bottom:4px;">Sum Insured</div>
+          <div class="si-cards" id="pil-si"><div class="sic"><div class="amt">₹3L</div><div class="ph">₹12,000/yr</div></div><div class="sic sel"><div class="amt">₹5L</div><div class="ph">₹18,600/yr</div></div></div>
+        </div>
+        <div class="nf-note" id="pil-nf-note" style="display:none;">🔢 Non-Floater: individual SI per member</div>
+        <div class="mem-hd" style="margin-top:10px;">
+          <div style="font-size:11px;font-weight:600;">In-Laws</div>
+          <button class="add-mbtn" onclick="addMember('pil-members','pil')">＋ Add Member</button>
+        </div>
+        <div id="pil-members">
+          <div class="mtile fl-t" style="grid-template-columns:110px 1fr 105px 80px 26px;">
+            <div><div class="mf-lbl">Relation</div><select class="f-sel"><option>Mother-in-Law</option><option>Father-in-Law</option></select></div>
+            <div><div class="mf-lbl">Name</div><input class="f-inp" value="Sunita Verma"/></div>
+            <div><div class="mf-lbl">DOB</div><input class="f-inp" type="date" value="1960-03-15"/></div>
+            <div><div class="mf-lbl">Gender</div><select class="f-sel"><option>Female</option><option>Male</option></select></div>
+            <button class="del-btn" onclick="this.closest('.mtile').remove()">✕</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ FLEX BENEFITS ═══ -->
+    <div class="sec-lbl">Flex Benefits</div>
+    <div class="disc"><div class="disc-i">⚡</div><div class="disc-t"><strong>Two types of Flex</strong>Integrated Flex enhances your base policy limits. Standalone Flex Policies are independent plans with their own member lists.</div></div>
+
+    <div class="flex-section">
+      <div class="flex-type-tabs">
+        <button class="ftt on" onclick="switchFlex('integrated',this)">🔗 Integrated Flex <span style="font-size:9px;opacity:.8;">(enhances Base Policy)</span></button>
+        <button class="ftt" onclick="switchFlex('standalone',this)">📋 Standalone Flex Policies</button>
+      </div>
+
+      <!-- INTEGRATED FLEX -->
+      <div class="flex-panel show" id="fp-integrated">
+        <!-- Maternity -->
+        <div class="iflex-item">
+          <div class="iflex-hd">
+            <div class="iflex-icon">🤰</div>
+            <div><div class="iflex-name">Maternity Limit Enhancement</div><div class="iflex-base">Base policy includes: ₹75,000</div></div>
+          </div>
+          <div class="iflex-opts" id="maternity-opts">
+            <div class="iopt base-plan" onclick="selectOpt('maternity-opts',this)">₹75K<span class="iopt-price">Base (₹0/yr)</span></div>
+            <div class="iopt" onclick="selectOpt('maternity-opts',this)">₹90K<span class="iopt-price">+₹600/yr</span></div>
+            <div class="iopt sel" onclick="selectOpt('maternity-opts',this)">₹1L<span class="iopt-price">+₹1,200/yr</span></div>
+            <div class="iopt" onclick="selectOpt('maternity-opts',this)">₹1.2L<span class="iopt-price">+₹2,000/yr</span></div>
+            <div class="iopt" onclick="selectOpt('maternity-opts',this)">₹1.5L<span class="iopt-price">+₹3,400/yr</span></div>
+          </div>
+        </div>
+        <!-- Room Rent -->
+        <div class="iflex-item">
+          <div class="iflex-hd">
+            <div class="iflex-icon">🛏️</div>
+            <div><div class="iflex-name">Room Rent Enhancement</div><div class="iflex-base">Base policy: 1% of SI / day</div></div>
+          </div>
+          <div class="iflex-opts" id="roomrent-opts">
+            <div class="iopt base-plan" onclick="selectOpt('roomrent-opts',this)">1% of SI<span class="iopt-price">Base (₹0/yr)</span></div>
+            <div class="iopt sel" onclick="selectOpt('roomrent-opts',this)">1.5% of SI<span class="iopt-price">+₹800/yr</span></div>
+            <div class="iopt" onclick="selectOpt('roomrent-opts',this)">2% of SI<span class="iopt-price">+₹1,600/yr</span></div>
+            <div class="iopt" onclick="selectOpt('roomrent-opts',this)">No Cap<span class="iopt-price">+₹3,200/yr</span></div>
+          </div>
+        </div>
+        <!-- Day Care -->
+        <div class="iflex-item">
+          <div class="iflex-hd">
+            <div class="iflex-icon">💊</div>
+            <div><div class="iflex-name">Day Care Procedures Limit</div><div class="iflex-base">Base policy: 30 procedures</div></div>
+          </div>
+          <div class="iflex-opts" id="daycare-opts">
+            <div class="iopt base-plan" onclick="selectOpt('daycare-opts',this)">30<span class="iopt-price">Base (₹0/yr)</span></div>
+            <div class="iopt" onclick="selectOpt('daycare-opts',this)">60<span class="iopt-price">+₹400/yr</span></div>
+            <div class="iopt sel" onclick="selectOpt('daycare-opts',this)">90<span class="iopt-price">+₹900/yr</span></div>
+            <div class="iopt" onclick="selectOpt('daycare-opts',this)">Unlimited<span class="iopt-price">+₹1,800/yr</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STANDALONE FLEX POLICIES -->
+      <div class="flex-panel" id="fp-standalone">
+        <!-- OPD Policy -->
+        <div class="sflex-pol" onclick="toggleSFlex(this)">
+          <div class="sflex-hd">
+            <div class="sflex-icon">🏥</div>
+            <div><div class="sflex-name">OPD Policy</div><div class="sflex-desc">Covers outpatient doctor visits, diagnostics · Own member list</div></div>
+            <span class="sflex-price">From ₹2,400/yr</span>
+            <div class="sflex-check"></div>
+          </div>
+          <div class="sflex-body" onclick="event.stopPropagation()">
+            <div class="type-row" style="margin-top:6px;">
+              <div class="type-lbl" style="font-size:11px;">SI</div>
+              <div class="si-cards" style="flex:1;"><div class="sic sel"><div class="amt">₹5K</div><div class="ph">₹2,400/yr</div></div><div class="sic"><div class="amt">₹10K</div><div class="ph">₹4,200/yr</div></div><div class="sic"><div class="amt">₹20K</div><div class="ph">₹7,800/yr</div></div></div>
+            </div>
+            <button class="add-mbtn" style="border-radius:7px;width:100%;margin-bottom:6px;" onclick="addMember('opd-members','opd')">＋ Add Member</button>
+            <div id="opd-members">
+              <div class="mtile fl-t" style="grid-template-columns:110px 1fr 105px 80px 26px;">
+                <div><div class="mf-lbl">Relation</div><select class="f-sel"><option>Self</option></select></div>
+                <div><div class="mf-lbl">Name</div><input class="f-inp" value="Priya Sharma" readonly/></div>
+                <div><div class="mf-lbl">DOB</div><input class="f-inp" type="date" value="1990-03-12" readonly/></div>
+                <div><div class="mf-lbl">Gender</div><select class="f-sel"><option>Female</option></select></div>
+                <div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Sibling Policy -->
+        <div class="sflex-pol" onclick="toggleSFlex(this)">
+          <div class="sflex-hd">
+            <div class="sflex-icon">🤝</div>
+            <div><div class="sflex-name">Sibling Policy</div><div class="sflex-desc">Brothers &amp; sisters · No limit for specially abled</div></div>
+            <span class="sflex-price">From ₹8,400/yr</span>
+            <div class="sflex-check"></div>
+          </div>
+          <div class="sflex-body" onclick="event.stopPropagation()">
+            <div class="type-row" style="margin-top:6px;">
+              <div class="type-lbl" style="font-size:11px;">Policy Type</div>
+              <div class="tgp"><button class="tgb on" onclick="setPolType('sib','floater',this)">Floater</button><button class="tgb" onclick="setPolType('sib','nonfloater',this)">Non-Floater</button></div>
+              <span class="type-hint" id="sib-hint">Shared SI</span>
+            </div>
+            <div class="si-common" id="sib-si-common">
+              <div class="si-cards" id="sib-si"><div class="sic sel"><div class="amt">₹3L</div><div class="ph">₹8,400/yr</div></div><div class="sic"><div class="amt">₹5L</div><div class="ph">₹14,000/yr</div></div></div>
+            </div>
+            <div class="nf-note" id="sib-nf-note" style="display:none;">🔢 Non-Floater: individual SI per member</div>
+            <button class="add-mbtn" style="border-radius:7px;width:100%;margin-bottom:6px;margin-top:8px;" onclick="addMember('sib-members','sib')">＋ Add Sibling</button>
+            <div id="sib-members"></div>
+          </div>
+        </div>
+        <!-- Dental Policy -->
+        <div class="sflex-pol" onclick="toggleSFlex(this)">
+          <div class="sflex-hd">
+            <div class="sflex-icon">🦷</div>
+            <div><div class="sflex-name">Dental OPD Policy</div><div class="sflex-desc">Routine checkups, fillings, extractions</div></div>
+            <span class="sflex-price">₹1,200/yr</span>
+            <div class="sflex-check"></div>
+          </div>
+          <div class="sflex-body" onclick="event.stopPropagation()">
+            <button class="add-mbtn" style="border-radius:7px;width:100%;margin-bottom:6px;margin-top:6px;" onclick="addMember('dental-members','dental')">＋ Add Member</button>
+            <div id="dental-members">
+              <div class="mtile fl-t" style="grid-template-columns:110px 1fr 105px 80px 26px;">
+                <div><div class="mf-lbl">Relation</div><select class="f-sel"><option>Self</option><option>Spouse</option><option>Child</option></select></div>
+                <div><div class="mf-lbl">Name</div><input class="f-inp" value="Priya Sharma"/></div>
+                <div><div class="mf-lbl">DOB</div><input class="f-inp" type="date" value="1990-03-12"/></div>
+                <div><div class="mf-lbl">Gender</div><select class="f-sel"><option>Female</option><option>Male</option></select></div>
+                <div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div><!-- /fp-standalone -->
+    </div>
+
+    <!-- FINAL DISCLAIMER -->
+    <div class="disc" style="background:var(--gnl);border-color:#BBF7D0;margin-top:6px;">
+      <div class="disc-i">📋</div>
+      <div class="disc-t" style="color:#065F46;"><strong>Declaration</strong>By proceeding, I confirm all information is accurate. Misrepresentation may lead to claim rejection.</div>
+    </div>
+  </main>
+</div>
+
+<div class="botnav">
+  <div class="bn-info">Step 2 of 4 · Policy Selection · Auto-saved</div>
+  <div class="bn-actions">
+    <button class="btn-draft">💾 Save Draft</button>
+    <button class="btn-ghost">← Back</button>
+    <button class="btn-primary">Continue to Flex →</button>
+  </div>
+</div>
+
+<script>
+// SI card selection
+document.querySelectorAll('.si-cards').forEach(container=>{
+  container.addEventListener('click',e=>{
+    const sic=e.target.closest('.sic');if(!sic)return;
+    container.querySelectorAll('.sic').forEach(x=>x.classList.remove('sel'));
+    sic.classList.add('sel');
+  });
+});
+
+// Per-policy floater/non-floater toggle
+function setPolType(pid,type,btn){
+  btn.closest('.tgp').querySelectorAll('.tgb').forEach(x=>x.classList.remove('on'));
+  btn.classList.add('on');
+  const isNF=type==='nonfloater';
+  const hint=document.getElementById(pid+'-hint');
+  if(hint)hint.textContent=isNF?'Individual SI per member':'Shared SI';
+  // common SI block visibility
+  const commonSI=document.getElementById(pid+'-si-common');
+  if(commonSI)commonSI.style.display=isNF?'none':'block';
+  const nfNote=document.getElementById(pid+'-nf-note');
+  if(nfNote)nfNote.style.display=isNF?'flex':'none';
+  // toggle per-member SI column
+  const membersContainer=document.getElementById(pid+'-members');
+  if(!membersContainer)return;
+  membersContainer.querySelectorAll('.mtile').forEach(tile=>{
+    tile.classList.remove('fl-t','nf-t');
+    tile.classList.add(isNF?'nf-t':'fl-t');
+    const existing=tile.querySelector('.si-per-mem');
+    if(isNF&&!existing&&!tile.classList.contains('self-t')){
+      const d=document.createElement('div');d.className='si-per-mem';
+      d.innerHTML='<div class="nf-si-lbl">Sum Insured</div><select class="f-sel"><option>₹3L</option><option selected>₹5L</option><option>₹7.5L</option><option>₹10L</option></select>';
+      tile.insertBefore(d,tile.lastElementChild);
+    } else if(!isNF&&existing){existing.remove();}
+  });
+}
+
+// toggle additional/sibling policy choices
+function togglePol(card){
+  card.classList.toggle('chosen');
+  const c=card.querySelector('.pc-check');c.textContent=card.classList.contains('chosen')?'✓':'';
+}
+function toggleSFlex(card){
+  card.classList.toggle('chosen');
+  const c=card.querySelector('.sflex-check');c.textContent=card.classList.contains('chosen')?'✓':'';
+}
+
+// Flex tab switch
+function switchFlex(type,btn){
+  btn.closest('.flex-type-tabs').querySelectorAll('.ftt').forEach(x=>x.classList.remove('on'));
+  btn.classList.add('on');
+  document.getElementById('fp-integrated').classList.toggle('show',type==='integrated');
+  document.getElementById('fp-standalone').classList.toggle('show',type==='standalone');
+}
+
+// Integrated flex option selection
+function selectOpt(containerId,opt){
+  document.getElementById(containerId).querySelectorAll('.iopt').forEach(x=>x.classList.remove('sel'));
+  opt.classList.add('sel');
+}
+
+// Add member
+function addMember(cid,pid){
+  const c=document.getElementById(cid);
+  const isNF=document.getElementById(pid+'-hint')?.textContent.includes('Individual');
+  const div=document.createElement('div');
+  div.className='mtile '+(isNF?'nf-t':'fl-t');
+  div.style.gridTemplateColumns=isNF?'110px 1fr 105px 80px 90px 26px':'110px 1fr 105px 80px 26px';
+  div.innerHTML=`
+    <div><div class="mf-lbl">Relation</div><select class="f-sel"><option value="">Select</option><option>Spouse</option><option>Child</option><option>Parent</option><option>Mother</option><option>Father</option><option>Mother-in-Law</option><option>Father-in-Law</option><option>Brother</option><option>Sister</option></select></div>
+    <div><div class="mf-lbl">Full Name</div><input class="f-inp" placeholder="Enter name..."/></div>
+    <div><div class="mf-lbl">Date of Birth</div><input class="f-inp" type="date"/></div>
+    <div><div class="mf-lbl">Gender</div><select class="f-sel"><option value="">-</option><option>Male</option><option>Female</option><option>Other</option></select></div>
+    ${isNF?'<div class="si-per-mem"><div class="nf-si-lbl">Sum Insured</div><select class="f-sel"><option>₹3L</option><option selected>₹5L</option><option>₹7.5L</option></select></div>':''}
+    <button class="del-btn" onclick="this.closest('.mtile').remove()">✕</button>`;
+  c.appendChild(div);
+}
+</script>
+</body>
+</html>
